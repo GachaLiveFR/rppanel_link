@@ -1,6 +1,6 @@
 # Licence de la ressource `rppanel_link`
 
-**Éditeur** : [NOM OU PSEUDO DU VENDEUR] — contact : [ADRESSE E-MAIL OU DISCORD]
+**Éditeur** : Magvard_ — contact : admin@mysteriousrp.fr
 
 `rppanel_link` est la ressource FiveM qui relie un serveur de jeu à un site RP Panel. Elle est distribuée **gratuitement**.
 
