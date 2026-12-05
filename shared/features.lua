@@ -1,0 +1,77 @@
+-- Liste officielle des 63 fonctionnalités (numérotées comme dans la documentation)
+RppFeatures = {
+    -- Connexion & sécurité
+    { 1, 'ban_check', 'Vérification des bannissements à la connexion' },
+    { 2, 'temp_bans', 'Bans temporaires avec expiration automatique' },
+    { 3, 'whitelist', 'Liste blanche gérée depuis le site' },
+    { 4, 'maintenance', 'Mode maintenance (staff uniquement)' },
+    { 5, 'reserved_slots', 'Slots réservés au staff et aux prioritaires' },
+    { 6, 'discord_required', 'Discord obligatoire pour se connecter' },
+    { 7, 'blocked_names', 'Pseudos interdits' },
+    { 8, 'warns', 'Avertissements avec ban automatique au seuil' },
+    { 9, 'kick', 'Expulsion depuis le panel' },
+    { 10, 'fail_open', 'Mode secours si le cœur Java ne répond pas (+ file des logs)' },
+    -- Synchronisation
+    { 11, 'heartbeat', 'Statut en ligne / hors ligne sur le site' },
+    { 12, 'online_players', 'Joueurs en ligne en temps réel' },
+    { 13, 'playtime', 'Suivi du temps de jeu' },
+    { 14, 'sessions', 'Historique des connexions / déconnexions' },
+    { 15, 'jobs_sync', 'Synchronisation des métiers' },
+    { 16, 'money_sync', 'Synchronisation liquide / banque' },
+    { 17, 'ping_sync', 'Ping des joueurs' },
+    { 18, 'resources_sync', 'Liste et état des ressources' },
+    { 19, 'peak_stats', 'Statistiques et pic de joueurs' },
+    { 20, 'account_link', 'Liaison compte jeu <-> site (/lier)' },
+    -- Actions depuis le panel
+    { 21, 'announce', 'Annonce globale' },
+    { 22, 'private_message', 'Message privé à un joueur' },
+    { 23, 'give_money', "Donner de l'argent" },
+    { 24, 'remove_money', "Retirer de l'argent" },
+    { 25, 'give_item', 'Donner un item (ox_inventory / ESX / QBCore)' },
+    { 26, 'remove_item', 'Retirer un item' },
+    { 27, 'set_job', 'Définir métier et grade' },
+    { 28, 'revive', 'Réanimer' },
+    { 29, 'heal', 'Soigner' },
+    { 30, 'teleport', 'Téléporter (coordonnées ou lieux prédéfinis)' },
+    { 31, 'freeze', 'Geler / dégeler' },
+    { 32, 'weather', 'Changer la météo' },
+    { 33, 'time', "Changer l'heure" },
+    { 34, 'restart_resource', 'Redémarrer une ressource' },
+    { 35, 'console_command', 'Commande console (liste blanche)' },
+    -- Boutique & récompenses
+    { 36, 'shop_delivery', 'Livraison des achats boutique (même hors ligne)' },
+    { 37, 'vote_rewards', 'Récompenses de vote' },
+    { 38, 'coins', 'Crédit de Coins' },
+    { 39, 'gift_codes', 'Codes cadeaux (/code)' },
+    { 40, 'playtime_rewards', 'Récompense de temps de jeu' },
+    -- Logs
+    { 41, 'chat_logs', 'Logs du chat' },
+    { 42, 'death_logs', 'Logs des morts et kills' },
+    { 43, 'admin_logs', 'Journal des actions admin exécutées' },
+    { 44, 'resource_logs', 'Logs démarrage / arrêt des ressources' },
+    { 45, 'explosion_logs', 'Logs des explosions' },
+    { 46, 'job_logs', 'Logs des changements de métier' },
+    { 47, 'error_logs', 'Remontée des erreurs du script' },
+    -- Communauté
+    { 48, 'reports', 'Système de report (/report)' },
+    { 49, 'report_replies', 'Réponses du staff aux reports, en jeu' },
+    { 50, 'info_commands', 'Commandes /staff et /site' },
+    -- Outils supplémentaires
+    { 51, 'armor', "Donner de l'armure" },
+    { 52, 'give_weapon', 'Donner une arme (ox_inventory / ESX / QBCore)' },
+    { 53, 'remove_weapons', 'Retirer toutes les armes' },
+    { 54, 'spawn_vehicle', 'Faire apparaître un véhicule' },
+    { 55, 'repair_vehicle', 'Réparer le véhicule du joueur' },
+    { 56, 'delete_vehicle', 'Supprimer le véhicule du joueur' },
+    { 57, 'start_stop_resource', 'Démarrer / arrêter une ressource' },
+    { 58, 'kick_all', 'Expulser tout le monde' },
+    { 59, 'revive_all', 'Réanimer tout le monde' },
+    { 60, 'heal_all', 'Soigner tout le monde' },
+    { 61, 'scheduled_restart', 'Redémarrage planifié avec compte à rebours' },
+    { 62, 'clear_vehicles', 'Nettoyage des véhicules vides' },
+    { 63, 'restart_countdown', 'Compte à rebours affiché en jeu' },
+}
+
+function Feature(key)
+    return Config.Features[key] ~= false
+end
