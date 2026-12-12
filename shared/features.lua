@@ -1,4 +1,4 @@
--- Liste officielle des 63 fonctionnalités (numérotées comme dans la documentation)
+-- Liste officielle des 65 fonctionnalités (numérotées comme dans la documentation)
 RppFeatures = {
     -- Connexion & sécurité
     { 1, 'ban_check', 'Vérification des bannissements à la connexion' },
@@ -70,6 +70,8 @@ RppFeatures = {
     { 61, 'scheduled_restart', 'Redémarrage planifié avec compte à rebours' },
     { 62, 'clear_vehicles', 'Nettoyage des véhicules vides' },
     { 63, 'restart_countdown', 'Compte à rebours affiché en jeu' },
+    { 64, 'admin_menu', 'Menu staff en jeu, relié au cœur' },
+    { 65, 'staff_sync', 'Rôles du site appliqués en jeu (menu, groupes ACE, ESX / QBCore)' },
 }
 
 function Feature(key)

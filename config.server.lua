@@ -91,3 +91,26 @@ Config.SetTime = function(hour, minute)
     return true
 end
 
+-- ==========================================================================
+--  Rôles du site appliqués en jeu
+--  Le rôle d'un joueur vient de son compte du site (même Discord, ou personnage relié avec /lier).
+--  Clés possibles : staff, admin, owner, superadmin (et events, legal, illegal, staff_manager, academy,
+--  qui n'ont aucun droit en jeu par défaut). Retire une ligne pour ne rien donner à ce rôle.
+-- ==========================================================================
+Config.StaffSync = {
+    interval = 60,   -- secondes entre deux relectures des rôles (un changement sur le site s'applique dans ce délai)
+
+    -- Groupes ACE de FiveM. Chaque staff reçoit toujours group.rpp_staff et group.rpp_<rôle> (sans effet tant que
+    -- tu ne leur donnes rien), plus le groupe ci-dessous. Attention : dans un server.cfg classique, group.admin
+    -- donne accès à toutes les commandes.
+    ace = true,
+    aceGroups = { staff = 'mod', admin = 'admin', owner = 'admin', superadmin = 'admin' },
+
+    -- Groupe du framework (ESX : user / mod / admin / superadmin ; QBCore : mod / admin / god)
+    framework = true,
+    esxGroups = { staff = 'mod', admin = 'admin', owner = 'superadmin', superadmin = 'superadmin' },
+    qbGroups = { staff = 'mod', admin = 'admin', owner = 'god', superadmin = 'god' },
+    -- Retire le groupe du framework à un joueur que la ressource avait promu et qui n'a plus de rôle sur le site.
+    -- Un groupe donné à la main (hors ressource) n'est jamais retiré.
+    demote = true,
+}

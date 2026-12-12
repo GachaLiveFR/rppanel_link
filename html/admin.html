@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Menu staff</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="menu" id="menu" hidden>
+  <header class="head">
+    <div class="brand"><span class="brand-name" id="server">RP Panel</span><span class="pill">Staff</span></div>
+    <div class="who"><strong id="me-name"></strong><span id="me-role"></span></div>
+    <button class="x" id="close" type="button" aria-label="Fermer">×</button>
+  </header>
+  <div class="body">
+    <nav class="tabs" id="tabs"></nav>
+    <section class="pane" id="pane-players" hidden>
+      <div class="col list">
+        <input id="search" type="search" placeholder="Nom ou numéro…" autocomplete="off" spellcheck="false">
+        <div class="rows" id="players"></div>
+      </div>
+      <div class="col detail" id="detail"><p class="empty">Choisis un joueur dans la liste.</p></div>
+    </section>
+    <section class="pane single" id="pane-me" hidden></section>
+    <section class="pane single" id="pane-server" hidden></section>
+    <section class="pane single" id="pane-reports" hidden></section>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+</div>
+<div class="modal" id="modal" hidden>
+  <form class="box" id="form">
+    <h2 id="f-title"></h2>
+    <p class="muted" id="f-text"></p>
+    <div id="f-fields"></div>
+    <div class="f-actions"><button class="btn" type="button" id="f-cancel">Annuler</button><button class="btn primary" type="submit" id="f-ok">Valider</button></div>
+  </form>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>

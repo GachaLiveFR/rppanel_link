@@ -32,6 +32,8 @@ Config.Features = {
     armor = true, give_weapon = true, remove_weapons = true, spawn_vehicle = true, repair_vehicle = true,
     delete_vehicle = true, start_stop_resource = true, kick_all = true, revive_all = true, heal_all = true,
     scheduled_restart = true, clear_vehicles = true, restart_countdown = true,
+    -- Staff en jeu
+    admin_menu = true, staff_sync = true,
 }
 
 -- ==========================================================================
@@ -77,4 +79,28 @@ Config.Locale = {
     vehicle_repaired = 'Ton véhicule a été réparé par le staff.',
     weapons_removed = 'Tes armes ont été retirées par le staff.',
     error = 'Une erreur est survenue, réessaie plus tard.',
+    menu_denied = "Le menu staff est réservé aux membres du staff : ton compte du site doit avoir un rôle, et être relié à ton Discord ou à ton personnage (/lier).",
+    menu_off = "Le menu staff est indisponible : le cœur RP Panel ne répond pas ou doit être mis à jour.",
+    spectate_stop = "Observation terminée.",
+    no_waypoint = "Place d'abord un marqueur sur la carte.",
+}
+
+-- ==========================================================================
+--  Menu staff en jeu
+--  Qui y a accès, et pour quelles actions, se règle sur le site (Panel > Utilisateurs) :
+--  le menu applique les mêmes permissions que le panel.
+-- ==========================================================================
+Config.AdminMenu = {
+    command = 'rpadmin',   -- commande pour ouvrir le menu
+    key = 'F10',           -- touche par défaut (chaque joueur peut la changer : Paramètres > Raccourcis clavier > FiveM)
+    -- Lieux proposés dans « Téléporter vers un lieu »
+    teleports = {
+        { label = 'Hôpital Pillbox', x = 298.6, y = -584.5, z = 43.3 },
+        { label = 'Commissariat Mission Row', x = 425.1, y = -979.5, z = 30.7 },
+        { label = 'Legion Square', x = 195.2, y = -933.8, z = 30.7 },
+        { label = 'Aéroport LS', x = -1037.7, y = -2737.8, z = 20.2 },
+        { label = 'Garage central', x = 215.8, y = -810.1, z = 30.7 },
+        { label = 'Sandy Shores', x = 1853.6, y = 3686.4, z = 34.3 },
+        { label = 'Paleto Bay', x = -448.0, y = 6012.0, z = 31.7 },
+    },
 }

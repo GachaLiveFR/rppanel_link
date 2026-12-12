@@ -72,7 +72,7 @@ RegisterCommand(Config.Commands.site, function(src)
     for _, l in ipairs(Config.Links) do reply(src, ('%s : %s'):format(l.label, l.url)) end
 end, false)
 
--- Console serveur : état de la liaison et liste des 63 fonctionnalités
+-- Console serveur : état de la liaison et liste des 65 fonctionnalités
 RegisterCommand('rppstatus', function(src)
     if src ~= 0 then return end
     print(('[rppanel_link] Cœur : %s · framework : %s · joueurs suivis : %d · logs en attente : %d%s'):format(

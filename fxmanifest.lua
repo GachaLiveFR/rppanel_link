@@ -4,8 +4,8 @@ lua54 'yes'
 
 name 'rppanel_link'
 author 'RP Panel'
-description 'Liaison FiveM <-> RP Panel Core (site, panel admin, API) — 63 fonctionnalités'
-version '1.1.0'
+description 'Liaison FiveM <-> RP Panel Core (site, panel admin, API) — 65 fonctionnalités'
+version '1.2.0'
 
 shared_scripts {
     'config.lua',
@@ -24,8 +24,18 @@ server_scripts {
     'server/actions.lua',
     'server/logs.lua',
     'server/commands.lua',
+    'server/admin.lua',
 }
 
 client_scripts {
     'client/main.lua',
+    'client/admin.lua',
+}
+
+ui_page 'html/admin.html'
+
+files {
+    'html/admin.html',
+    'html/admin.css',
+    'html/admin.js',
 }

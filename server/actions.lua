@@ -351,21 +351,30 @@ local function execute(action)
     return a and true or false, b
 end
 
+local polling = false
+
+--- Récupère et exécute les actions en attente. Appelée toutes les Config.PollInterval secondes, et tout de suite
+--- après une action du menu staff pour qu'elle s'applique sans délai. À appeler depuis un thread.
+function RppPollNow()
+    if polling or not RppApi.keyIsValid() then return end
+    polling = true
+    local ok, actions = RppApi.await('GET', '/fivem/poll', nil, 8000)
+    if ok and type(actions) == 'table' and #actions > 0 then
+        local results = {}
+        for _, action in ipairs(actions) do
+            local success, result = execute(action)
+            RppDebug('Action', action.id, action.type, success, result)
+            results[#results + 1] = { id = action.id, ok = success, result = result and tostring(result):sub(1, 250) or nil }
+        end
+        RppApi.post('/fivem/ack', { results = results })
+    end
+    polling = false
+end
+
 CreateThread(function()
     Wait(2000)
     while true do
-        if RppApi.keyIsValid() then
-            local ok, actions = RppApi.await('GET', '/fivem/poll', nil, 8000)
-            if ok and type(actions) == 'table' and #actions > 0 then
-                local results = {}
-                for _, action in ipairs(actions) do
-                    local success, result = execute(action)
-                    RppDebug('Action', action.id, action.type, success, result)
-                    results[#results + 1] = { id = action.id, ok = success, result = result and tostring(result):sub(1, 250) or nil }
-                end
-                RppApi.post('/fivem/ack', { results = results })
-            end
-        end
+        RppPollNow()
         Wait((Config.PollInterval or 4) * 1000)
     end
 end)
